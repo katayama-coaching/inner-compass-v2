@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
 import StarBackground from "@/components/StarBackground";
+import Footer from "@/components/Footer";
 
 export default function LandingPage() {
   const { isSignedIn } = useUser();
@@ -11,89 +12,163 @@ export default function LandingPage() {
     <div className="gradient-bg min-h-screen relative overflow-hidden">
       <StarBackground />
 
-      <div className="relative z-10 max-w-4xl mx-auto px-6 py-20 text-center">
-        {/* Logo */}
-        <div className="mb-8">
-          <span className="text-6xl">🧭</span>
-          <h1 className="text-4xl font-bold mt-4 bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
-            インナーコンパス
-          </h1>
-          <p className="text-gray-400 mt-2 text-lg">内なる羅針盤を見つけよう</p>
+      {/* Nav */}
+      <nav className="relative z-10 flex items-center justify-between max-w-5xl mx-auto px-6 py-6">
+        <div className="flex items-center gap-2">
+          <span className="text-2xl">🧭</span>
+          <span className="font-bold text-lg tracking-tight">インナーコンパス</span>
+        </div>
+        <div className="flex items-center gap-4">
+          {isSignedIn ? (
+            <Link href="/dashboard">
+              <button className="btn-primary px-5 py-2 text-sm">ダッシュボード</button>
+            </Link>
+          ) : (
+            <>
+              <Link href="/sign-in" className="text-sm text-gray-400 hover:text-white transition-colors">ログイン</Link>
+              <Link href="/sign-up">
+                <button className="btn-primary px-5 py-2 text-sm">無料で始める</button>
+              </Link>
+            </>
+          )}
+        </div>
+      </nav>
+
+      {/* Hero */}
+      <div className="relative z-10 max-w-5xl mx-auto px-6 pt-16 pb-24 text-center">
+        <div className="inline-flex items-center gap-2 bg-purple-500/10 border border-purple-500/20 rounded-full px-4 py-1.5 text-sm text-purple-300 mb-8">
+          <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
+          AIコーチング × 星座占い
         </div>
 
-        {/* Hero */}
-        <div className="glass-card p-10 mb-12">
-          <h2 className="text-2xl font-semibold mb-4">
-            AIコーチングと星座占いで<br />
-            <span className="text-purple-400">本当の自分</span>と向き合う
-          </h2>
-          <p className="text-gray-400 max-w-xl mx-auto leading-relaxed">
-            悩みを打ち明け、AIコーチと対話することで、あなた自身の答えを見つけます。
-            星座占いもあなたの内なる声を引き出すヒントになります。
-          </p>
-        </div>
+        <h1 className="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+          内なる羅針盤で<br />
+          <span className="bg-gradient-to-r from-purple-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+            本当の自分
+          </span>
+          と向き合う
+        </h1>
 
-        {/* Features */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {[
-            { icon: "💬", title: "AIコーチング", desc: "悩みや目標を対話形式で整理。毎日の気持ちに寄り添います。" },
-            { icon: "⭐", title: "星座占い", desc: "今日の運勢とメッセージで、自分を見つめ直すきっかけに。" },
-            { icon: "📖", title: "会話履歴", desc: "過去の気づきを振り返り、成長の軌跡を確認できます。" },
-          ].map((f) => (
-            <div key={f.title} className="glass-card p-6">
-              <div className="text-3xl mb-3">{f.icon}</div>
-              <h3 className="font-semibold mb-2">{f.title}</h3>
-              <p className="text-gray-400 text-sm">{f.desc}</p>
-            </div>
-          ))}
-        </div>
+        <p className="text-gray-400 text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+          悩みを打ち明け、AIコーチと対話することで、あなた自身の答えを見つけます。
+          星座占いもあなたの内なる声を引き出すヒントになります。
+        </p>
 
-        {/* Pricing */}
-        <div className="grid md:grid-cols-2 gap-6 mb-12 max-w-2xl mx-auto">
-          <div className="glass-card p-6 text-left">
-            <div className="text-purple-400 text-sm font-medium mb-2">無料トライアル</div>
-            <div className="text-2xl font-bold mb-1">¥0</div>
-            <div className="text-gray-400 text-sm mb-4">1ヶ月間 / 1日5回まで</div>
-            <ul className="text-sm text-gray-300 space-y-1">
-              <li>✓ AIコーチング</li>
-              <li>✓ 星座占い</li>
-              <li>✓ 会話履歴保存</li>
-            </ul>
-          </div>
-          <div className="glass-card p-6 text-left border-purple-500/50 relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-purple-600 text-xs px-3 py-1 rounded-bl-lg">人気</div>
-            <div className="text-purple-400 text-sm font-medium mb-2">有料プラン</div>
-            <div className="text-2xl font-bold mb-1">¥1,980<span className="text-sm font-normal text-gray-400">/月</span></div>
-            <div className="text-gray-400 text-sm mb-4">1日20回まで</div>
-            <ul className="text-sm text-gray-300 space-y-1">
-              <li>✓ AIコーチング（1日20回）</li>
-              <li>✓ 星座占い（1日20回）</li>
-              <li>✓ 優先サポート</li>
-            </ul>
-          </div>
-        </div>
-
-        {/* CTA */}
         {isSignedIn ? (
           <Link href="/dashboard">
-            <button className="btn-primary text-lg px-8 py-4">
-              ダッシュボードへ
+            <button className="btn-primary text-base px-10 py-4">
+              ダッシュボードへ →
             </button>
           </Link>
         ) : (
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <Link href="/sign-up">
-              <button className="btn-primary text-lg px-8 py-4">
-                無料で始める
+              <button className="btn-primary text-base px-10 py-4">
+                無料で始める →
               </button>
             </Link>
             <Link href="/sign-in">
-              <button className="glass-card px-8 py-4 text-gray-300 hover:text-white transition-colors">
+              <button className="glass-card px-10 py-4 text-gray-300 hover:text-white transition-colors text-base">
                 ログイン
               </button>
             </Link>
           </div>
         )}
+
+        <p className="text-gray-600 text-sm mt-4">クレジットカード不要・1ヶ月無料</p>
+      </div>
+
+      {/* Features */}
+      <div className="relative z-10 max-w-5xl mx-auto px-6 pb-24">
+        <div className="grid md:grid-cols-3 gap-5">
+          {[
+            {
+              icon: "💬",
+              title: "AIコーチング",
+              desc: "悩みや目標を対話形式で整理。毎日の気持ちに寄り添いながら、あなた自身の答えを引き出します。",
+              color: "from-purple-500/20 to-purple-500/5",
+            },
+            {
+              icon: "⭐",
+              title: "星座占い",
+              desc: "今日の運勢とメッセージで、自分を見つめ直すきっかけに。星からのヒントを受け取りましょう。",
+              color: "from-blue-500/20 to-blue-500/5",
+            },
+            {
+              icon: "📖",
+              title: "会話履歴",
+              desc: "過去の気づきを振り返り、成長の軌跡を確認できます。自分の変化を記録し続けましょう。",
+              color: "from-indigo-500/20 to-indigo-500/5",
+            },
+          ].map((f) => (
+            <div
+              key={f.title}
+              className={`glass-card p-7 bg-gradient-to-br ${f.color} hover:border-purple-500/40 transition-all duration-300 hover:-translate-y-1`}
+            >
+              <div className="text-4xl mb-4">{f.icon}</div>
+              <h3 className="font-semibold text-lg mb-2">{f.title}</h3>
+              <p className="text-gray-400 text-sm leading-relaxed">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Pricing */}
+      <div className="relative z-10 max-w-5xl mx-auto px-6 pb-24">
+        <div className="text-center mb-12">
+          <h2 className="text-3xl font-bold mb-3">シンプルな料金プラン</h2>
+          <p className="text-gray-400">まずは無料でお試しください</p>
+        </div>
+        <div className="grid md:grid-cols-2 gap-5 max-w-2xl mx-auto">
+          {/* Free */}
+          <div className="glass-card p-8">
+            <p className="text-sm text-gray-400 font-medium mb-1">無料トライアル</p>
+            <div className="flex items-end gap-1 mb-1">
+              <span className="text-4xl font-bold">¥0</span>
+            </div>
+            <p className="text-gray-500 text-sm mb-6">1ヶ月間 / 1日5回まで</p>
+            <ul className="space-y-2 text-sm text-gray-300 mb-8">
+              {["AIコーチング", "星座占い", "会話履歴保存"].map((f) => (
+                <li key={f} className="flex items-center gap-2">
+                  <span className="text-purple-400">✓</span>{f}
+                </li>
+              ))}
+            </ul>
+            <Link href="/sign-up">
+              <button className="glass-card w-full py-3 text-sm text-gray-300 hover:text-white hover:border-purple-500/40 transition-all">
+                無料で始める
+              </button>
+            </Link>
+          </div>
+
+          {/* Paid */}
+          <div className="glass-card p-8 border-purple-500/40 relative overflow-hidden">
+            <div className="absolute top-4 right-4 bg-gradient-to-r from-purple-600 to-blue-500 text-xs px-3 py-1 rounded-full font-medium">
+              おすすめ
+            </div>
+            <p className="text-sm text-purple-300 font-medium mb-1">有料プラン</p>
+            <div className="flex items-end gap-1 mb-1">
+              <span className="text-4xl font-bold">¥1,980</span>
+              <span className="text-gray-400 text-sm mb-1">/月</span>
+            </div>
+            <p className="text-gray-500 text-sm mb-6">1日20回まで</p>
+            <ul className="space-y-2 text-sm text-gray-300 mb-8">
+              {["AIコーチング（1日20回）", "星座占い（1日20回）", "優先サポート"].map((f) => (
+                <li key={f} className="flex items-center gap-2">
+                  <span className="text-purple-400">✓</span>{f}
+                </li>
+              ))}
+            </ul>
+            <Link href="/sign-up">
+              <button className="btn-primary w-full py-3 text-sm">今すぐ始める</button>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <div className="relative z-10">
+        <Footer />
       </div>
     </div>
   );
