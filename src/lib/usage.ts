@@ -1,7 +1,7 @@
 import { supabaseAdmin } from "./supabase";
 
 export const LIMITS = {
-  trial: 3,
+  trial: 5,
   active: 20,
 } as const;
 

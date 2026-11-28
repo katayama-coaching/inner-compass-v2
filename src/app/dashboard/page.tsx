@@ -29,7 +29,7 @@ async function getUserStatus(userId: string) {
   ]);
 
   const plan = userRes.data?.subscription_status ?? "trial";
-  const limit = plan === "active" ? 20 : 3;
+  const limit = plan === "active" ? 20 : 5;
   const count = usageRes.data?.count ?? 0;
   const trialEndsAt = userRes.data?.trial_ends_at;
   const isTrialExpired = plan === "trial" && trialEndsAt && new Date(trialEndsAt) < new Date();

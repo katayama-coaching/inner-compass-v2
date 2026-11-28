@@ -34,8 +34,8 @@ export default function BillingPage() {
             <div className="text-2xl font-bold">¥0</div>
           </div>
           <ul className="space-y-2 text-sm text-gray-300 mb-4">
-            <li className="flex items-center gap-2"><span className="text-green-400">✓</span>AIコーチング（1日3回）</li>
-            <li className="flex items-center gap-2"><span className="text-green-400">✓</span>星座占い（1日3回）</li>
+            <li className="flex items-center gap-2"><span className="text-green-400">✓</span>AIコーチング（1日5回）</li>
+            <li className="flex items-center gap-2"><span className="text-green-400">✓</span>星座占い（1日5回）</li>
             <li className="flex items-center gap-2"><span className="text-green-400">✓</span>会話履歴保存</li>
           </ul>
           <div className="text-center text-gray-500 text-sm">現在のプラン</div>

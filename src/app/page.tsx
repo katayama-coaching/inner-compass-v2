@@ -53,7 +53,7 @@ export default function LandingPage() {
           <div className="glass-card p-6 text-left">
             <div className="text-purple-400 text-sm font-medium mb-2">無料トライアル</div>
             <div className="text-2xl font-bold mb-1">¥0</div>
-            <div className="text-gray-400 text-sm mb-4">1ヶ月間 / 1日3回まで</div>
+            <div className="text-gray-400 text-sm mb-4">1ヶ月間 / 1日5回まで</div>
             <ul className="text-sm text-gray-300 space-y-1">
               <li>✓ AIコーチング</li>
               <li>✓ 星座占い</li>

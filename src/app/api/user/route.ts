@@ -38,7 +38,7 @@ export async function GET() {
   ]);
 
   const plan = userRes.data?.subscription_status ?? "trial";
-  const limit = plan === "active" ? 20 : 3;
+  const limit = plan === "active" ? 20 : 5;
   const count = usageRes.data?.count ?? 0;
 
   return NextResponse.json({ plan, limit, count, remaining: Math.max(0, limit - count) });
