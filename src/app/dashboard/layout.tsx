@@ -21,10 +21,11 @@ export default function DashboardLayout({
   return (
     <div className="gradient-bg min-h-screen flex">
       {/* Sidebar */}
-      <aside className="w-64 glass-card m-4 p-4 flex flex-col rounded-2xl hidden md:flex">
+      <aside className="w-64 glass-card m-4 p-5 flex flex-col rounded-2xl hidden md:flex">
         <div className="mb-8">
           <span className="text-3xl">🧭</span>
-          <h1 className="text-lg font-bold mt-2 text-purple-300">インナーコンパス</h1>
+          <h1 className="text-lg font-bold mt-2 text-white">インナーコンパス</h1>
+          <p className="text-purple-300/70 text-xs mt-0.5">内なる羅針盤</p>
         </div>
 
         <nav className="flex-1 space-y-1">
@@ -34,8 +35,8 @@ export default function DashboardLayout({
               href={item.href}
               className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-base font-medium ${
                 pathname === item.href
-                  ? "bg-purple-600/50 text-white shadow-lg shadow-purple-500/10"
-                  : "text-gray-300 hover:text-white hover:bg-white/8"
+                  ? "bg-purple-600/60 text-white shadow-lg shadow-purple-500/20 border border-purple-500/40"
+                  : "text-purple-100/80 hover:text-white hover:bg-white/10"
               }`}
             >
               <span className="text-lg">{item.icon}</span>
@@ -47,31 +48,31 @@ export default function DashboardLayout({
         <div className="mt-auto pt-4 border-t border-white/10">
           <Link
             href="/dashboard/billing"
-            className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/8 transition-all mb-1 text-base font-medium"
+            className="flex items-center gap-3 px-4 py-3 rounded-xl text-purple-100/80 hover:text-white hover:bg-white/10 transition-all mb-1 text-base font-medium"
           >
             <span className="text-lg">💳</span>
             <span>プラン</span>
           </Link>
           <div className="flex items-center gap-3 px-4 py-3">
             <UserButton />
-            <span className="text-gray-300 text-base">アカウント</span>
+            <span className="text-purple-100/80 text-base">アカウント</span>
           </div>
         </div>
       </aside>
 
       {/* Mobile nav */}
-      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-card border-t border-purple-500/20 p-2">
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 glass-card border-t border-purple-500/30 p-2">
         <div className="flex justify-around">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`flex flex-col items-center px-4 py-2 rounded-xl transition-all ${
-                pathname === item.href ? "text-purple-400" : "text-gray-500"
+                pathname === item.href ? "text-white" : "text-purple-200/60"
               }`}
             >
               <span className="text-xl">{item.icon}</span>
-              <span className="text-xs mt-1">{item.label}</span>
+              <span className="text-xs mt-1 font-medium">{item.label}</span>
             </Link>
           ))}
         </div>

@@ -50,7 +50,7 @@ export default async function DashboardPage() {
         <h1 className="text-2xl font-bold">
           こんにちは、{user.firstName ?? "あなた"} さん 👋
         </h1>
-        <p className="text-gray-300 mt-1 text-base">今日も内なる声に耳を傾けましょう</p>
+        <p className="text-purple-200/80 mt-1 text-base">今日も内なる声に耳を傾けましょう</p>
       </div>
 
       {/* Status card */}
@@ -90,36 +90,26 @@ export default async function DashboardPage() {
 
       {/* Quick actions */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Link href="/dashboard/coaching">
-          <div className="glass-card p-6 hover:border-purple-500/60 transition-all cursor-pointer group hover:-translate-y-0.5 duration-200">
-            <div className="text-4xl mb-3">💬</div>
-            <h3 className="text-lg font-semibold mb-2 group-hover:text-purple-300 transition-colors">AIコーチング</h3>
-            <p className="text-gray-300 text-base">今の気持ちや悩みを話してみましょう</p>
-          </div>
-        </Link>
-
-        <Link href="/dashboard/horoscope">
-          <div className="glass-card p-6 hover:border-purple-500/60 transition-all cursor-pointer group hover:-translate-y-0.5 duration-200">
-            <div className="text-4xl mb-3">⭐</div>
-            <h3 className="text-lg font-semibold mb-2 group-hover:text-purple-300 transition-colors">星座占い</h3>
-            <p className="text-gray-300 text-base">今日の星からのメッセージを受け取る</p>
-          </div>
-        </Link>
-
-        <Link href="/dashboard/history">
-          <div className="glass-card p-6 hover:border-purple-500/60 transition-all cursor-pointer group hover:-translate-y-0.5 duration-200">
-            <div className="text-4xl mb-3">📖</div>
-            <h3 className="text-lg font-semibold mb-2 group-hover:text-purple-300 transition-colors">会話履歴</h3>
-            <p className="text-gray-300 text-base">過去の気づきを振り返る</p>
-          </div>
-        </Link>
+        {[
+          { href: "/dashboard/coaching", emoji: "💬", title: "AIコーチング", desc: "今の気持ちや悩みを話してみましょう", hoverBorder: "hover:border-purple-400/60" },
+          { href: "/dashboard/horoscope", emoji: "⭐", title: "星座占い", desc: "今日の星からのメッセージを受け取る", hoverBorder: "hover:border-purple-400/60" },
+          { href: "/dashboard/history", emoji: "📖", title: "会話履歴", desc: "過去の気づきを振り返る", hoverBorder: "hover:border-purple-400/60" },
+        ].map((item) => (
+          <Link key={item.href} href={item.href} className="block">
+            <div className={`glass-card p-6 ${item.hoverBorder} transition-all cursor-pointer hover:-translate-y-1 duration-200`}>
+              <div className="text-4xl mb-3">{item.emoji}</div>
+              <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
+              <p className="text-purple-200/80 text-base">{item.desc}</p>
+            </div>
+          </Link>
+        ))}
 
         {status.plan !== "active" && (
-          <Link href="/dashboard/billing">
-            <div className="glass-card p-6 hover:border-yellow-500/60 transition-all cursor-pointer group border-dashed hover:-translate-y-0.5 duration-200">
+          <Link href="/dashboard/billing" className="block">
+            <div className="glass-card p-6 hover:border-yellow-400/60 transition-all cursor-pointer hover:-translate-y-1 duration-200 border-dashed">
               <div className="text-4xl mb-3">💎</div>
-              <h3 className="text-lg font-semibold mb-2 group-hover:text-yellow-300 transition-colors">アップグレード</h3>
-              <p className="text-gray-300 text-base">1日20回まで使い放題 ¥1,980/月</p>
+              <h3 className="text-lg font-bold text-white mb-2">アップグレード</h3>
+              <p className="text-yellow-200/80 text-base">1日20回まで使い放題 ¥1,980/月</p>
             </div>
           </Link>
         )}
