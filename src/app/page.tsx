@@ -1,24 +1,15 @@
+"use client";
+
 import Link from "next/link";
-import { SignInButton, SignUpButton, SignedIn, SignedOut } from "@clerk/nextjs";
+import { useUser } from "@clerk/nextjs";
+import StarBackground from "@/components/StarBackground";
 
 export default function LandingPage() {
+  const { isSignedIn } = useUser();
+
   return (
     <div className="gradient-bg min-h-screen relative overflow-hidden">
-      {/* Star background */}
-      <div className="star-bg">
-        {Array.from({ length: 50 }).map((_, i) => (
-          <div
-            key={i}
-            className="star"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              "--duration": `${2 + Math.random() * 3}s`,
-              "--delay": `${Math.random() * 3}s`,
-            } as React.CSSProperties}
-          />
-        ))}
-      </div>
+      <StarBackground />
 
       <div className="relative z-10 max-w-4xl mx-auto px-6 py-20 text-center">
         {/* Logo */}
@@ -83,27 +74,26 @@ export default function LandingPage() {
         </div>
 
         {/* CTA */}
-        <SignedOut>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <SignUpButton mode="modal">
-              <button className="btn-primary text-lg px-8 py-4">
-                無料で始める
-              </button>
-            </SignUpButton>
-            <SignInButton mode="modal">
-              <button className="glass-card px-8 py-4 text-gray-300 hover:text-white transition-colors">
-                ログイン
-              </button>
-            </SignInButton>
-          </div>
-        </SignedOut>
-        <SignedIn>
+        {isSignedIn ? (
           <Link href="/dashboard">
             <button className="btn-primary text-lg px-8 py-4">
               ダッシュボードへ
             </button>
           </Link>
-        </SignedIn>
+        ) : (
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link href="/sign-up">
+              <button className="btn-primary text-lg px-8 py-4">
+                無料で始める
+              </button>
+            </Link>
+            <Link href="/sign-in">
+              <button className="glass-card px-8 py-4 text-gray-300 hover:text-white transition-colors">
+                ログイン
+              </button>
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );
