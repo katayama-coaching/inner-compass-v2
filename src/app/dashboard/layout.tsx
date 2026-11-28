@@ -57,6 +57,26 @@ export default function DashboardLayout({
             <UserButton />
             <span className="text-purple-100/80 text-base">アカウント</span>
           </div>
+
+          {/* Legal links */}
+          <div className="pt-3 mt-1 border-t border-white/5">
+            <div className="flex flex-wrap gap-x-3 gap-y-1.5 px-2">
+              {[
+                { href: "/about", label: "会社案内" },
+                { href: "/terms", label: "利用規約" },
+                { href: "/privacy-policy", label: "プライバシー" },
+                { href: "/commercial-transactions", label: "特定商取引法" },
+              ].map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="text-xs text-purple-300/50 hover:text-purple-200 transition-colors"
+                >
+                  {label}
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </aside>
 
