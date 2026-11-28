@@ -27,18 +27,18 @@ export default function DashboardLayout({
           <h1 className="text-lg font-bold mt-2 text-purple-300">インナーコンパス</h1>
         </div>
 
-        <nav className="flex-1 space-y-2">
+        <nav className="flex-1 space-y-1">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-base font-medium ${
                 pathname === item.href
-                  ? "bg-purple-600/40 text-white"
-                  : "text-gray-400 hover:text-white hover:bg-white/5"
+                  ? "bg-purple-600/50 text-white shadow-lg shadow-purple-500/10"
+                  : "text-gray-300 hover:text-white hover:bg-white/8"
               }`}
             >
-              <span>{item.icon}</span>
+              <span className="text-lg">{item.icon}</span>
               <span>{item.label}</span>
             </Link>
           ))}
@@ -47,14 +47,14 @@ export default function DashboardLayout({
         <div className="mt-auto pt-4 border-t border-white/10">
           <Link
             href="/dashboard/billing"
-            className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white hover:bg-white/5 transition-all mb-2"
+            className="flex items-center gap-3 px-4 py-3 rounded-xl text-gray-300 hover:text-white hover:bg-white/8 transition-all mb-1 text-base font-medium"
           >
-            <span>💳</span>
+            <span className="text-lg">💳</span>
             <span>プラン</span>
           </Link>
           <div className="flex items-center gap-3 px-4 py-3">
             <UserButton />
-            <span className="text-gray-400 text-sm">アカウント</span>
+            <span className="text-gray-300 text-base">アカウント</span>
           </div>
         </div>
       </aside>

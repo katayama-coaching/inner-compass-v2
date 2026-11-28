@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import MarkdownText from "@/components/MarkdownText";
 
 interface Message {
   role: "user" | "assistant";
@@ -86,52 +87,51 @@ export default function CoachingPage() {
 
   return (
     <div className="flex flex-col h-screen max-h-screen p-4 md:p-6">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-5">
         <div>
-          <h1 className="text-xl font-bold">AIコーチング</h1>
-          <p className="text-gray-400 text-sm">内なる声に耳を傾けましょう</p>
+          <h1 className="text-2xl font-bold">AIコーチング</h1>
+          <p className="text-gray-300 mt-1">内なる声に耳を傾けましょう</p>
         </div>
         {remaining !== null && (
-          <span className="text-sm text-gray-400">残り {remaining} 回</span>
+          <span className="text-sm text-gray-300 bg-white/10 px-3 py-1 rounded-full">残り {remaining} 回</span>
         )}
       </div>
 
       {error && (
-        <div className="glass-card p-4 mb-4 border-yellow-500/30 text-yellow-300 text-sm">
+        <div className="glass-card p-4 mb-4 border-yellow-500/40 text-yellow-200 text-base">
           {error}
         </div>
       )}
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto space-y-4 mb-4">
+      <div className="flex-1 overflow-y-auto space-y-5 mb-4 pr-1">
         {messages.map((msg, i) => (
           <div
             key={i}
             className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
           >
             {msg.role === "assistant" && (
-              <div className="w-8 h-8 rounded-full bg-purple-600/40 flex items-center justify-center mr-2 mt-1 flex-shrink-0">
+              <div className="w-9 h-9 rounded-full bg-purple-600/50 flex items-center justify-center mr-3 mt-1 flex-shrink-0 text-lg">
                 🧭
               </div>
             )}
-            <div
-              className={
-                msg.role === "user" ? "message-bubble-user" : "message-bubble-assistant"
-              }
-              style={{ whiteSpace: "pre-wrap" }}
-            >
-              {msg.content}
+            <div className={msg.role === "user" ? "message-bubble-user" : "message-bubble-assistant"}>
+              {msg.role === "assistant" ? (
+                <MarkdownText text={msg.content} />
+              ) : (
+                <span style={{ whiteSpace: "pre-wrap" }}>{msg.content}</span>
+              )}
             </div>
           </div>
         ))}
 
         {loading && (
           <div className="flex justify-start">
-            <div className="w-8 h-8 rounded-full bg-purple-600/40 flex items-center justify-center mr-2 flex-shrink-0">
+            <div className="w-9 h-9 rounded-full bg-purple-600/50 flex items-center justify-center mr-3 flex-shrink-0">
               🧭
             </div>
             <div className="message-bubble-assistant">
-              <div className="typing-indicator flex gap-1">
+              <div className="typing-indicator flex gap-1.5">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -143,7 +143,7 @@ export default function CoachingPage() {
       </div>
 
       {/* Input */}
-      <div className="glass-card p-3 flex gap-3">
+      <div className="glass-card p-4 flex gap-3">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -154,13 +154,13 @@ export default function CoachingPage() {
             }
           }}
           placeholder="今の気持ちや悩みを書いてください..."
-          className="flex-1 bg-transparent resize-none outline-none text-gray-200 placeholder-gray-500 text-sm"
+          className="flex-1 bg-transparent resize-none outline-none text-gray-100 placeholder-gray-500 text-base leading-relaxed"
           rows={2}
         />
         <button
           onClick={sendMessage}
           disabled={loading || !input.trim()}
-          className="btn-primary px-4 py-2 self-end"
+          className="btn-primary px-5 py-2 self-end text-sm"
         >
           送信
         </button>

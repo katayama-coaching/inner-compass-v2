@@ -50,15 +50,15 @@ export default async function DashboardPage() {
         <h1 className="text-2xl font-bold">
           こんにちは、{user.firstName ?? "あなた"} さん 👋
         </h1>
-        <p className="text-gray-400 mt-1">今日も内なる声に耳を傾けましょう</p>
+        <p className="text-gray-300 mt-1 text-base">今日も内なる声に耳を傾けましょう</p>
       </div>
 
       {/* Status card */}
       <div className="glass-card p-6 mb-6">
         <div className="flex items-center justify-between mb-4">
-          <span className="text-sm text-gray-400">今日の利用状況</span>
-          <span className={`text-xs px-3 py-1 rounded-full ${
-            status.plan === "active" ? "bg-purple-600/40 text-purple-300" : "bg-gray-700 text-gray-400"
+          <span className="text-base text-gray-200 font-medium">今日の利用状況</span>
+          <span className={`text-sm px-3 py-1 rounded-full font-medium ${
+            status.plan === "active" ? "bg-purple-600/40 text-purple-200" : "bg-white/10 text-gray-300"
           }`}>
             {status.plan === "active" ? "有料プラン" : "無料トライアル"}
           </span>
@@ -66,24 +66,24 @@ export default async function DashboardPage() {
 
         {status.isTrialExpired ? (
           <div className="text-center py-4">
-            <p className="text-yellow-400 mb-3">トライアル期間が終了しました</p>
+            <p className="text-yellow-300 text-base mb-3">トライアル期間が終了しました</p>
             <Link href="/dashboard/billing">
               <button className="btn-primary">有料プランに登録する</button>
             </Link>
           </div>
         ) : (
           <>
-            <div className="flex items-end gap-2 mb-2">
-              <span className="text-3xl font-bold text-purple-400">{status.count}</span>
-              <span className="text-gray-400 mb-1">/ {status.limit} 回</span>
+            <div className="flex items-end gap-2 mb-3">
+              <span className="text-4xl font-bold text-purple-300">{status.count}</span>
+              <span className="text-gray-300 mb-1 text-lg">/ {status.limit} 回</span>
             </div>
-            <div className="w-full bg-white/10 rounded-full h-2">
+            <div className="w-full bg-white/10 rounded-full h-2.5">
               <div
-                className="bg-gradient-to-r from-purple-600 to-blue-500 h-2 rounded-full transition-all"
+                className="bg-gradient-to-r from-purple-500 to-blue-400 h-2.5 rounded-full transition-all"
                 style={{ width: `${Math.min((status.count / status.limit) * 100, 100)}%` }}
               />
             </div>
-            <p className="text-sm text-gray-400 mt-2">残り {status.remaining} 回</p>
+            <p className="text-base text-gray-300 mt-3">残り {status.remaining} 回</p>
           </>
         )}
       </div>
@@ -91,35 +91,35 @@ export default async function DashboardPage() {
       {/* Quick actions */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link href="/dashboard/coaching">
-          <div className="glass-card p-6 hover:border-purple-500/50 transition-all cursor-pointer group">
-            <div className="text-3xl mb-3">💬</div>
-            <h3 className="font-semibold mb-1 group-hover:text-purple-300 transition-colors">AIコーチング</h3>
-            <p className="text-gray-400 text-sm">今の気持ちや悩みを話してみましょう</p>
+          <div className="glass-card p-6 hover:border-purple-500/60 transition-all cursor-pointer group hover:-translate-y-0.5 duration-200">
+            <div className="text-4xl mb-3">💬</div>
+            <h3 className="text-lg font-semibold mb-2 group-hover:text-purple-300 transition-colors">AIコーチング</h3>
+            <p className="text-gray-300 text-base">今の気持ちや悩みを話してみましょう</p>
           </div>
         </Link>
 
         <Link href="/dashboard/horoscope">
-          <div className="glass-card p-6 hover:border-purple-500/50 transition-all cursor-pointer group">
-            <div className="text-3xl mb-3">⭐</div>
-            <h3 className="font-semibold mb-1 group-hover:text-purple-300 transition-colors">星座占い</h3>
-            <p className="text-gray-400 text-sm">今日の星からのメッセージを受け取る</p>
+          <div className="glass-card p-6 hover:border-purple-500/60 transition-all cursor-pointer group hover:-translate-y-0.5 duration-200">
+            <div className="text-4xl mb-3">⭐</div>
+            <h3 className="text-lg font-semibold mb-2 group-hover:text-purple-300 transition-colors">星座占い</h3>
+            <p className="text-gray-300 text-base">今日の星からのメッセージを受け取る</p>
           </div>
         </Link>
 
         <Link href="/dashboard/history">
-          <div className="glass-card p-6 hover:border-purple-500/50 transition-all cursor-pointer group">
-            <div className="text-3xl mb-3">📖</div>
-            <h3 className="font-semibold mb-1 group-hover:text-purple-300 transition-colors">会話履歴</h3>
-            <p className="text-gray-400 text-sm">過去の気づきを振り返る</p>
+          <div className="glass-card p-6 hover:border-purple-500/60 transition-all cursor-pointer group hover:-translate-y-0.5 duration-200">
+            <div className="text-4xl mb-3">📖</div>
+            <h3 className="text-lg font-semibold mb-2 group-hover:text-purple-300 transition-colors">会話履歴</h3>
+            <p className="text-gray-300 text-base">過去の気づきを振り返る</p>
           </div>
         </Link>
 
         {status.plan !== "active" && (
           <Link href="/dashboard/billing">
-            <div className="glass-card p-6 hover:border-yellow-500/50 transition-all cursor-pointer group border-dashed">
-              <div className="text-3xl mb-3">💎</div>
-              <h3 className="font-semibold mb-1 group-hover:text-yellow-300 transition-colors">アップグレード</h3>
-              <p className="text-gray-400 text-sm">1日20回まで使い放題 ¥1,980/月</p>
+            <div className="glass-card p-6 hover:border-yellow-500/60 transition-all cursor-pointer group border-dashed hover:-translate-y-0.5 duration-200">
+              <div className="text-4xl mb-3">💎</div>
+              <h3 className="text-lg font-semibold mb-2 group-hover:text-yellow-300 transition-colors">アップグレード</h3>
+              <p className="text-gray-300 text-base">1日20回まで使い放題 ¥1,980/月</p>
             </div>
           </Link>
         )}
