@@ -19,7 +19,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
 
   return (
-    <div className="gradient-bg min-h-screen flex">
+    <div className="gradient-bg h-screen flex">
       {/* Sidebar */}
       <aside className="w-64 glass-card m-4 p-5 flex flex-col rounded-2xl hidden md:flex">
         <div className="mb-8">

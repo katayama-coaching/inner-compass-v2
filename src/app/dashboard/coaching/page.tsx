@@ -104,7 +104,7 @@ export default function CoachingPage() {
       )}
 
       {/* Messages */}
-      <div className="flex-1 overflow-y-auto space-y-5 mb-4 pr-1">
+      <div className="flex-1 min-h-0 overflow-y-auto space-y-5 mb-4 pr-1">
         {messages.map((msg, i) => (
           <div
             key={i}
@@ -143,21 +143,15 @@ export default function CoachingPage() {
       </div>
 
       {/* Input */}
-      <div className="glass-card p-4 flex flex-col gap-3">
+      <div className="glass-card p-4 flex flex-col gap-3 flex-shrink-0">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              sendMessage();
-            }
-          }}
           placeholder="今の気持ちや悩みを書いてください..."
-          className="flex-1 min-h-[160px] bg-transparent resize-none outline-none text-gray-100 placeholder-gray-500 text-base leading-relaxed"
+          className="w-full h-[240px] bg-transparent resize-none outline-none text-gray-100 placeholder-gray-500 text-base leading-relaxed"
         />
         <div className="flex items-center justify-between">
-          <span className="text-xs text-purple-300/40">Shift+Enterで改行</span>
+          <span className="text-xs text-purple-300/40">Enterで改行 · ボタンで送信</span>
           <button
             onClick={sendMessage}
             disabled={loading || !input.trim()}
