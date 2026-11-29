@@ -51,7 +51,7 @@ export default function LandingPage() {
             </Link>
           ) : (
             <>
-              <Link href="/sign-in" style={{ fontSize: 13, color: "#6b7280" }}>ログイン</Link>
+              <Link href="/sign-in" style={{ fontSize: 13, color: "#9ca3af" }}>ログイン</Link>
               <Link href="/sign-up">
                 <button className="btn-primary" style={{ padding: "8px 20px", fontSize: 13 }}>無料で始める</button>
               </Link>
@@ -81,7 +81,7 @@ export default function LandingPage() {
           あなたの内側に、<br />答えはある。
         </h1>
 
-        <p style={{ color: "#6b7280", fontSize: 15, lineHeight: 1.75, marginBottom: 32, maxWidth: 440, margin: "0 auto 32px" }}>
+        <p style={{ color: "#9ca3af", fontSize: 15, lineHeight: 1.75, marginBottom: 32, maxWidth: 440, margin: "0 auto 32px" }}>
           思考を整理し、本当にやりたいことを見つけよう。<br />
           コーチングが初めての方も、壁打ちにも。
         </p>
@@ -106,7 +106,7 @@ export default function LandingPage() {
             </Link>
           </div>
         )}
-        <p style={{ color: "#374151", fontSize: 12, marginTop: 10 }}>登録不要・1ヶ月間無料でお試し</p>
+        <p style={{ color: "#6b7280", fontSize: 12, marginTop: 10 }}>登録不要・1ヶ月間無料でお試し</p>
 
         {/* 3 Metrics — always in a row */}
         <div style={{ display: "flex", gap: 10, maxWidth: 480, margin: "32px auto 0" }}>
@@ -123,7 +123,7 @@ export default function LandingPage() {
               padding: "14px 8px",
               textAlign: "center",
             }}>
-              <p style={{ color: "#4b5563", fontSize: 11, marginBottom: 4 }}>{m.top}</p>
+              <p style={{ color: "#9ca3af", fontSize: 11, marginBottom: 4 }}>{m.top}</p>
               <p style={{ color: "#e2e8f0", fontWeight: 700, fontSize: 14 }}>{m.bottom}</p>
             </div>
           ))}
@@ -132,7 +132,7 @@ export default function LandingPage() {
 
       {/* Topic Cards — 2-column grid */}
       <div style={{ position: "relative", zIndex: 10, maxWidth: 900, margin: "0 auto", padding: "0 24px 48px" }}>
-        <p style={{ textAlign: "center", fontSize: 11, color: "#4b5563", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 16 }}>
+        <p style={{ textAlign: "center", fontSize: 11, color: "#9ca3af", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 16 }}>
           こんな悩みに寄り添います
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
@@ -151,7 +151,7 @@ export default function LandingPage() {
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontSize: 16, flexShrink: 0,
               }}>{card.icon}</span>
-              <span style={{ color: "#cbd5e1", fontSize: 13, lineHeight: 1.4, fontWeight: 500 }}>
+              <span style={{ color: "#f1f5f9", fontSize: 13, lineHeight: 1.4, fontWeight: 500 }}>
                 {card.label}
               </span>
             </div>
@@ -169,7 +169,7 @@ export default function LandingPage() {
           maxWidth: 480,
           margin: "0 auto",
         }}>
-          <p style={{ fontSize: 11, color: "#6b7280", letterSpacing: "0.1em", textTransform: "uppercase", textAlign: "center", marginBottom: 20 }}>
+          <p style={{ fontSize: 11, color: "#9ca3af", letterSpacing: "0.1em", textTransform: "uppercase", textAlign: "center", marginBottom: 20 }}>
             ご購読に含まれる機能
           </p>
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
@@ -182,7 +182,7 @@ export default function LandingPage() {
                   display: "flex", alignItems: "center", justifyContent: "center",
                   fontSize: 11, flexShrink: 0, fontWeight: 700,
                 }}>✓</span>
-                <span style={{ color: "#94a3b8", fontSize: 13 }}>{f}</span>
+                <span style={{ color: "#e2e8f0", fontSize: 13 }}>{f}</span>
               </div>
             ))}
           </div>
@@ -192,7 +192,7 @@ export default function LandingPage() {
       {/* Pricing */}
       <div style={{ position: "relative", zIndex: 10, maxWidth: 900, margin: "0 auto", padding: "0 24px 80px" }}>
         <h2 style={{ textAlign: "center", fontSize: 26, fontWeight: 700, color: "#fff", marginBottom: 8 }}>シンプルな料金プラン</h2>
-        <p style={{ textAlign: "center", color: "#4b5563", fontSize: 14, marginBottom: 28 }}>まずは登録不要で1ヶ月間無料でお試しいただけます</p>
+        <p style={{ textAlign: "center", color: "#9ca3af", fontSize: 14, marginBottom: 28 }}>まずは登録不要で1ヶ月間無料でお試しいただけます</p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, maxWidth: 580, margin: "0 auto" }}>
           {/* Free */}
           <div style={{
@@ -200,13 +200,13 @@ export default function LandingPage() {
             border: "1px solid rgba(255,255,255,0.08)",
             borderRadius: 18, padding: "28px 24px",
           }}>
-            <p style={{ color: "#4b5563", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>無料トライアル</p>
+            <p style={{ color: "#9ca3af", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>無料トライアル</p>
             <p style={{ color: "#fff", fontSize: 36, fontWeight: 800, marginBottom: 2 }}>¥0</p>
-            <p style={{ color: "#4b5563", fontSize: 12, marginBottom: 20 }}>1ヶ月間 / 1日5回まで</p>
+            <p style={{ color: "#9ca3af", fontSize: 12, marginBottom: 20 }}>1ヶ月間 / 1日5回まで</p>
             {["AIコーチング", "星座占い（1日2回）", "会話履歴保存"].map((f) => (
               <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <span style={{ color: "#7c3aed", fontSize: 13 }}>✓</span>
-                <span style={{ color: "#6b7280", fontSize: 13 }}>{f}</span>
+                <span style={{ color: "#a855f7", fontSize: 13 }}>✓</span>
+                <span style={{ color: "#d1d5db", fontSize: 13 }}>{f}</span>
               </div>
             ))}
             <Link href="/sign-up">
@@ -238,11 +238,11 @@ export default function LandingPage() {
             }}>おすすめ</span>
             <p style={{ color: "#c4b5fd", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>有料プラン</p>
             <p style={{ color: "#fff", fontSize: 36, fontWeight: 800, marginBottom: 2 }}>¥1,980</p>
-            <p style={{ color: "#4b5563", fontSize: 12, marginBottom: 20 }}>月額 / 1日20回まで</p>
+            <p style={{ color: "#9ca3af", fontSize: 12, marginBottom: 20 }}>月額 / 1日20回まで</p>
             {["AIコーチング（1日20回）", "星座占い（1日10回）", "優先サポート"].map((f) => (
               <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                <span style={{ color: "#a855f7", fontSize: 13 }}>✓</span>
-                <span style={{ color: "#94a3b8", fontSize: 13 }}>{f}</span>
+                <span style={{ color: "#c084fc", fontSize: 13 }}>✓</span>
+                <span style={{ color: "#e2e8f0", fontSize: 13 }}>{f}</span>
               </div>
             ))}
             <Link href="/sign-up">
