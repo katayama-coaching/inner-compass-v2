@@ -148,7 +148,9 @@ export default function CoachingPage() {
           value={input}
           onChange={(e) => setInput(e.target.value)}
           placeholder="今の気持ちや悩みを書いてください..."
-          className="w-full h-[240px] bg-transparent resize-none outline-none text-gray-100 placeholder-gray-500 text-base leading-relaxed"
+          rows={10}
+          style={{ height: "240px", minHeight: "240px" }}
+          className="w-full bg-transparent resize-none outline-none text-gray-100 placeholder-gray-500 text-base leading-relaxed"
         />
         <div className="flex items-center justify-between">
           <span className="text-xs text-purple-300/40">Enterで改行 · ボタンで送信</span>
