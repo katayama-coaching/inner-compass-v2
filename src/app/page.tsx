@@ -87,27 +87,33 @@ export default function LandingPage() {
               title: "AIコーチング",
               desc: "悩みや目標を対話形式で整理。毎日の気持ちに寄り添いながら、あなた自身の答えを引き出します。",
               color: "from-purple-500/20 to-purple-500/5",
+              topBar: "from-purple-400 to-purple-600",
             },
             {
               icon: "⭐",
               title: "星座占い",
               desc: "今日の運勢とメッセージで、自分を見つめ直すきっかけに。星からのヒントを受け取りましょう。",
               color: "from-blue-500/20 to-blue-500/5",
+              topBar: "from-blue-400 to-indigo-500",
             },
             {
               icon: "📖",
               title: "会話履歴",
               desc: "過去の気づきを振り返り、成長の軌跡を確認できます。自分の変化を記録し続けましょう。",
               color: "from-indigo-500/20 to-indigo-500/5",
+              topBar: "from-indigo-400 to-purple-500",
             },
           ].map((f) => (
             <div
               key={f.title}
-              className={`glass-card p-7 bg-gradient-to-br ${f.color} hover:border-purple-500/40 transition-all duration-300 hover:-translate-y-1`}
+              className={`glass-card bg-gradient-to-br ${f.color} hover:border-purple-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/10 overflow-hidden text-center`}
             >
-              <div className="text-4xl mb-4">{f.icon}</div>
-              <h3 className="font-semibold text-lg mb-2">{f.title}</h3>
-              <p className="text-gray-400 text-sm leading-relaxed">{f.desc}</p>
+              <div className={`h-0.5 bg-gradient-to-r ${f.topBar} w-full`} />
+              <div className="p-7">
+                <div className="text-5xl mb-4">{f.icon}</div>
+                <h3 className="font-bold text-lg mb-3 text-white">{f.title}</h3>
+                <p className="text-purple-200/70 text-sm leading-relaxed">{f.desc}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -121,41 +127,42 @@ export default function LandingPage() {
         </div>
         <div className="grid md:grid-cols-2 gap-5 max-w-2xl mx-auto">
           {/* Free */}
-          <div className="glass-card p-8">
-            <p className="text-sm text-gray-400 font-medium mb-1">無料トライアル</p>
-            <div className="flex items-end gap-1 mb-1">
-              <span className="text-4xl font-bold">¥0</span>
+          <div className="glass-card p-8 text-center">
+            <p className="text-sm text-purple-200/60 font-medium mb-2">無料トライアル</p>
+            <div className="mb-1">
+              <span className="text-5xl font-bold text-white">¥0</span>
             </div>
-            <p className="text-gray-500 text-sm mb-6">1ヶ月間 / 1日5回まで</p>
-            <ul className="space-y-2 text-sm text-gray-300 mb-8">
+            <p className="text-purple-200/50 text-sm mb-6">1ヶ月間 / 1日5回まで</p>
+            <ul className="space-y-2.5 text-sm text-purple-100/80 mb-8 text-left inline-block">
               {["AIコーチング", "星座占い", "会話履歴保存"].map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <span className="text-purple-400">✓</span>{f}
+                <li key={f} className="flex items-center gap-2.5">
+                  <span className="text-purple-400 text-base">✓</span>{f}
                 </li>
               ))}
             </ul>
             <Link href="/sign-up">
-              <button className="glass-card w-full py-3 text-sm text-gray-300 hover:text-white hover:border-purple-500/40 transition-all">
+              <button className="glass-card w-full py-3 text-sm text-purple-200/80 hover:text-white hover:border-purple-500/50 transition-all font-medium">
                 無料で始める
               </button>
             </Link>
           </div>
 
           {/* Paid */}
-          <div className="glass-card p-8 border-purple-500/40 relative overflow-hidden">
-            <div className="absolute top-4 right-4 bg-gradient-to-r from-purple-600 to-blue-500 text-xs px-3 py-1 rounded-full font-medium">
+          <div className="glass-card p-8 border-purple-500/50 relative overflow-hidden text-center">
+            <div className="h-0.5 bg-gradient-to-r from-purple-500 to-blue-400 absolute top-0 left-0 right-0" />
+            <span className="inline-block bg-gradient-to-r from-purple-600 to-blue-500 text-xs px-3 py-1 rounded-full font-medium mb-3">
               おすすめ
+            </span>
+            <p className="text-sm text-purple-300 font-medium mb-2">有料プラン</p>
+            <div className="mb-1">
+              <span className="text-5xl font-bold text-white">¥1,980</span>
+              <span className="text-purple-200/50 text-sm ml-1">/月</span>
             </div>
-            <p className="text-sm text-purple-300 font-medium mb-1">有料プラン</p>
-            <div className="flex items-end gap-1 mb-1">
-              <span className="text-4xl font-bold">¥1,980</span>
-              <span className="text-gray-400 text-sm mb-1">/月</span>
-            </div>
-            <p className="text-gray-500 text-sm mb-6">1日20回まで</p>
-            <ul className="space-y-2 text-sm text-gray-300 mb-8">
+            <p className="text-purple-200/50 text-sm mb-6">1日20回まで</p>
+            <ul className="space-y-2.5 text-sm text-purple-100/80 mb-8 text-left inline-block">
               {["AIコーチング（1日20回）", "星座占い（1日20回）", "優先サポート"].map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <span className="text-purple-400">✓</span>{f}
+                <li key={f} className="flex items-center gap-2.5">
+                  <span className="text-purple-400 text-base">✓</span>{f}
                 </li>
               ))}
             </ul>
