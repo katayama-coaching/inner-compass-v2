@@ -4,7 +4,7 @@ export type UsageType = "coaching" | "horoscope";
 
 export const LIMITS = {
   trial:  { coaching: 5, horoscope: 2 },
-  active: { coaching: 20, horoscope: 20 },
+  active: { coaching: 20, horoscope: 10 },
 } as const;
 
 export async function checkAndIncrementUsage(

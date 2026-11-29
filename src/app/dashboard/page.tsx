@@ -31,7 +31,7 @@ async function getUserStatus(userId: string) {
 
   const plan = userRes.data?.subscription_status ?? "trial";
   const coachingLimit = plan === "active" ? 20 : 5;
-  const horoscopeLimit = plan === "active" ? 20 : 2;
+  const horoscopeLimit = plan === "active" ? 10 : 2;
   const coachingCount = coachingRes.data?.count ?? 0;
   const horoscopeCount = horoscopeRes.data?.count ?? 0;
   const trialEndsAt = userRes.data?.trial_ends_at;

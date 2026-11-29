@@ -42,7 +42,7 @@ export async function POST(req: NextRequest) {
         error:
           plan === "trial"
             ? "本日の星座占い回数（2回）に達しました。有料プランへのアップグレードをご検討ください。"
-            : "本日の星座占い回数（20回）に達しました。明日またご利用ください。",
+            : "本日の星座占い回数（10回）に達しました。明日またご利用ください。",
         upgrade: plan === "trial",
       },
       { status: 429 }
