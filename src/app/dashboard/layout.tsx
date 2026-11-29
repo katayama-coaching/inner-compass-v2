@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UserButton } from "@clerk/nextjs";
+import { useEffect } from "react";
 
 const navItems = [
   { href: "/dashboard", label: "ホーム", icon: "🏠" },
@@ -17,6 +18,10 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+
+  useEffect(() => {
+    fetch("/api/user", { method: "POST" });
+  }, []);
 
   return (
     <div className="gradient-bg h-screen flex">
