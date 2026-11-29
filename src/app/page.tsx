@@ -88,6 +88,8 @@ export default function LandingPage() {
               desc: "悩みや目標を対話形式で整理。毎日の気持ちに寄り添いながら、あなた自身の答えを引き出します。",
               color: "from-purple-500/20 to-purple-500/5",
               topBar: "from-purple-400 to-purple-600",
+              iconBg: "bg-purple-500/20",
+              glow: "hover:shadow-purple-500/25",
             },
             {
               icon: "⭐",
@@ -95,6 +97,8 @@ export default function LandingPage() {
               desc: "今日の運勢とメッセージで、自分を見つめ直すきっかけに。星からのヒントを受け取りましょう。",
               color: "from-blue-500/20 to-blue-500/5",
               topBar: "from-blue-400 to-indigo-500",
+              iconBg: "bg-blue-500/20",
+              glow: "hover:shadow-blue-500/25",
             },
             {
               icon: "📖",
@@ -102,15 +106,20 @@ export default function LandingPage() {
               desc: "過去の気づきを振り返り、成長の軌跡を確認できます。自分の変化を記録し続けましょう。",
               color: "from-indigo-500/20 to-indigo-500/5",
               topBar: "from-indigo-400 to-purple-500",
+              iconBg: "bg-indigo-500/20",
+              glow: "hover:shadow-indigo-500/25",
             },
           ].map((f) => (
             <div
               key={f.title}
-              className={`glass-card bg-gradient-to-br ${f.color} hover:border-purple-500/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-purple-500/10 overflow-hidden text-center`}
+              className={`glass-card bg-gradient-to-br ${f.color} hover:border-purple-500/50 transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl ${f.glow} overflow-hidden text-center`}
             >
               <div className={`h-0.5 bg-gradient-to-r ${f.topBar} w-full`} />
               <div className="p-7">
-                <div className="text-5xl mb-4">{f.icon}</div>
+                {/* 案B: アイコン背景サークル */}
+                <div className={`${f.iconBg} w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-5`}>
+                  <span className="text-4xl">{f.icon}</span>
+                </div>
                 <h3 className="font-bold text-lg mb-3 text-white">{f.title}</h3>
                 <p className="text-purple-200/70 text-sm leading-relaxed">{f.desc}</p>
               </div>
