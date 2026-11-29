@@ -27,11 +27,11 @@ export default function DashboardLayout({
     <div className="gradient-bg h-screen flex">
       {/* Sidebar */}
       <aside className="w-64 glass-card m-4 p-5 flex flex-col rounded-2xl hidden md:flex">
-        <div className="mb-8">
+        <Link href="/" className="block mb-8 hover:opacity-80 transition-opacity">
           <span className="text-3xl">🧭</span>
           <h1 className="text-lg font-bold mt-2 text-white">インナーコンパス</h1>
           <p className="text-purple-300/70 text-xs mt-0.5">内なる羅針盤</p>
-        </div>
+        </Link>
 
         <nav className="flex-1 space-y-1">
           {navItems.map((item) => (
