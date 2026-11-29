@@ -169,7 +169,7 @@ export default function LandingPage() {
             </div>
             <p className="text-purple-200/50 text-sm mb-6">1日20回まで</p>
             <ul className="space-y-2.5 text-sm text-purple-100/80 mb-8 text-left inline-block">
-              {["AIコーチング（1日20回）", "星座占い（1日20回）", "優先サポート"].map((f) => (
+              {["AIコーチング（1日20回）", "星座占い（1日10回）", "優先サポート"].map((f) => (
                 <li key={f} className="flex items-center gap-2.5">
                   <span className="text-purple-400 text-base">✓</span>{f}
                 </li>
