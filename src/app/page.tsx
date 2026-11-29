@@ -106,12 +106,12 @@ export default function LandingPage() {
             </Link>
           </div>
         )}
-        <p className="text-gray-600 text-sm">登録不要・3日間無料でお試し</p>
+        <p className="text-gray-600 text-sm">登録不要・1ヶ月間無料でお試し</p>
 
         {/* 3 Metrics */}
         <div className="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-10">
           {[
-            { label: "3日間無料", sub: "登録不要" },
+            { label: "1ヶ月間無料", sub: "登録不要" },
             { label: "¥1,980", sub: "月額" },
             { label: "24時間対応", sub: "スマホで" },
           ].map((m) => (
@@ -185,7 +185,7 @@ export default function LandingPage() {
       <div className="relative z-10 max-w-5xl mx-auto px-6 pb-24">
         <div className="text-center mb-10">
           <h2 className="text-3xl font-bold text-white mb-3">シンプルな料金プラン</h2>
-          <p className="text-gray-500">まずは登録不要で3日間無料でお試しいただけます</p>
+          <p className="text-gray-500">まずは登録不要で1ヶ月間無料でお試しいただけます</p>
         </div>
         <div className="grid md:grid-cols-2 gap-5 max-w-2xl mx-auto">
           {/* Free */}
@@ -197,7 +197,7 @@ export default function LandingPage() {
             <div className="mb-1">
               <span className="text-5xl font-bold text-white">¥0</span>
             </div>
-            <p className="text-gray-500 text-sm mb-6">3日間 / 1日5回まで</p>
+            <p className="text-gray-500 text-sm mb-6">1ヶ月間 / 1日5回まで</p>
             <ul className="space-y-2 text-sm mb-7">
               {["AIコーチング", "星座占い（1日2回）", "会話履歴保存"].map((f) => (
                 <li key={f} className="flex items-center gap-2.5" style={{ color: "#94a3b8" }}>
