@@ -13,44 +13,44 @@ const TOPIC_CARDS = [
   {
     id: "work",
     icon: "💼",
-    label: "仕事のモヤモヤ",
-    color: "hover:border-blue-400/50 hover:shadow-blue-500/10",
+    label: "仕事のモヤモヤを整理したい",
+    iconBg: "bg-blue-500/25",
     prompt: "仕事のことでモヤモヤしていることがあります。少し話を聞いてもらえますか？",
-  },
-  {
-    id: "relations",
-    icon: "👥",
-    label: "人間関係の悩み",
-    color: "hover:border-green-400/50 hover:shadow-green-500/10",
-    prompt: "人間関係について悩んでいます。聞いてもらえますか？",
   },
   {
     id: "goal",
     icon: "🎯",
-    label: "目標を決めたい",
-    color: "hover:border-purple-400/50 hover:shadow-purple-500/10",
+    label: "目標が立まらない",
+    iconBg: "bg-red-500/25",
     prompt: "やりたいことはあるんですが、目標がうまく決められていません。一緒に考えてもらえますか？",
+  },
+  {
+    id: "relations",
+    icon: "👥",
+    label: "人間関係で悩んでいる",
+    iconBg: "bg-green-500/25",
+    prompt: "人間関係について悩んでいます。聞いてもらえますか？",
   },
   {
     id: "career",
     icon: "🧭",
-    label: "キャリア・将来",
-    color: "hover:border-orange-400/50 hover:shadow-orange-500/10",
+    label: "キャリアの転換期にある",
+    iconBg: "bg-orange-500/25",
     prompt: "キャリアや将来のことで考えていることがあります。整理を手伝ってもらえますか？",
   },
   {
-    id: "feelings",
-    icon: "💭",
-    label: "気持ちを整理したい",
-    color: "hover:border-pink-400/50 hover:shadow-pink-500/10",
-    prompt: "なんとなくモヤモヤした気持ちがあって、うまく言葉にできていません。話しながら整理できますか？",
+    id: "strength",
+    icon: "⭐",
+    label: "自分の強みがわからない",
+    iconBg: "bg-yellow-500/25",
+    prompt: "自分の強みや得意なことがよくわかりません。一緒に探してもらえますか？",
   },
   {
-    id: "free",
-    icon: "✏️",
-    label: "自由に話す",
-    color: "hover:border-gray-400/50 hover:shadow-gray-500/10",
-    prompt: "",
+    id: "motivation",
+    icon: "⚡",
+    label: "やる気が出ない・燃え尽きた",
+    iconBg: "bg-purple-500/25",
+    prompt: "なんとなくやる気が出ない、燃え尽き感があります。話を聞いてもらえますか？",
   },
 ];
 
@@ -123,14 +123,6 @@ export default function CoachingPage() {
     }
   };
 
-  const selectTopic = (topic: (typeof TOPIC_CARDS)[0]) => {
-    if (topic.id === "free") {
-      setStarted(true);
-      return;
-    }
-    sendMessage(topic.prompt);
-  };
-
   const resetChat = () => {
     setStarted(false);
     setMessages([]);
@@ -143,43 +135,105 @@ export default function CoachingPage() {
   if (!started) {
     return (
       <div className="flex flex-col h-full overflow-y-auto">
-        <div className="max-w-2xl mx-auto w-full p-4 md:p-6 pb-10">
-          {/* Header */}
-          <div className="mb-6">
-            <h1 className="text-2xl font-bold">AIコーチング</h1>
-            <p className="text-gray-300 mt-1 text-sm">内なる声に耳を傾けましょう</p>
+        <div className="max-w-xl mx-auto w-full p-5 md:p-8 pb-12">
+
+          {/* Badge */}
+          <div className="flex items-center gap-2 mb-6">
+            <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+            <span className="text-xs font-semibold tracking-widest text-green-300 uppercase">
+              AI Coaching Session
+            </span>
           </div>
 
-          {/* AI greeting card */}
-          <div className="glass-card p-5 mb-7">
+          {/* Headline */}
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-white leading-tight mb-2">
+              あなたの内側に、<br />
+              <span className="bg-gradient-to-r from-purple-400 to-blue-400 bg-clip-text text-transparent">
+                答えはある。
+              </span>
+            </h1>
+            <p className="text-gray-400 text-sm leading-relaxed">
+              目標がある方も、なんとなくモヤモヤしている方も、どちらも大丈夫です。<br />
+              話しながら、一緒に整理していきましょう。
+            </p>
+          </div>
+
+          {/* AI greeting */}
+          <div
+            style={{
+              background: "rgba(139, 92, 246, 0.08)",
+              border: "1px solid rgba(139, 92, 246, 0.25)",
+              borderRadius: "12px",
+              padding: "16px 18px",
+              marginBottom: "28px",
+            }}
+          >
             <div className="flex items-start gap-3">
-              <div className="w-10 h-10 rounded-full bg-purple-600/50 flex items-center justify-center flex-shrink-0 text-xl">
+              <div className="w-9 h-9 rounded-full bg-purple-600/50 flex items-center justify-center flex-shrink-0 text-lg">
                 🧭
               </div>
-              <div className="pt-1">
-                <p className="text-gray-100 leading-relaxed text-base">
-                  こんにちは。今日はどんなことについて話しましょうか？
-                </p>
-                <p className="text-purple-300/60 text-sm mt-2 leading-relaxed">
-                  目標がある方も、なんとなくモヤモヤしている方も、どちらも大丈夫です。
-                </p>
-              </div>
+              <p className="text-gray-200 text-sm leading-relaxed pt-1">
+                今日はどんなことについて話しましょうか？<br />
+                テーマを選ぶか、自由に書いてスタートできます。
+              </p>
             </div>
           </div>
 
           {/* Topic cards */}
-          <p className="text-xs font-semibold text-purple-300/60 uppercase tracking-widest mb-3">
-            テーマを選んで始める
+          <p className="text-xs font-semibold text-gray-500 uppercase tracking-widest mb-3">
+            今日のテーマを選ぶ
           </p>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-7">
+          <div className="grid grid-cols-2 gap-2.5 mb-7">
             {TOPIC_CARDS.map((topic) => (
               <button
                 key={topic.id}
-                onClick={() => selectTopic(topic)}
-                className={`glass-card p-4 text-left ${topic.color} hover:-translate-y-1 hover:shadow-lg transition-all duration-200 group`}
+                onClick={() => sendMessage(topic.prompt)}
+                style={{
+                  background: "rgba(255, 255, 255, 0.05)",
+                  border: "1px solid rgba(255, 255, 255, 0.1)",
+                  borderRadius: "10px",
+                  padding: "12px 14px",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "10px",
+                  textAlign: "left",
+                  transition: "all 0.18s ease",
+                  cursor: "pointer",
+                }}
+                onMouseEnter={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.09)";
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(139,92,246,0.5)";
+                  (e.currentTarget as HTMLButtonElement).style.transform = "translateY(-2px)";
+                }}
+                onMouseLeave={(e) => {
+                  (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.05)";
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.1)";
+                  (e.currentTarget as HTMLButtonElement).style.transform = "translateY(0)";
+                }}
               >
-                <span className="text-2xl block mb-2.5">{topic.icon}</span>
-                <span className="text-sm font-medium text-gray-200 group-hover:text-white leading-snug">
+                <div
+                  className={`${topic.iconBg} flex-shrink-0`}
+                  style={{
+                    width: "36px",
+                    height: "36px",
+                    borderRadius: "8px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    fontSize: "18px",
+                  }}
+                >
+                  {topic.icon}
+                </div>
+                <span
+                  style={{
+                    fontSize: "13px",
+                    fontWeight: 500,
+                    color: "#e2e8f0",
+                    lineHeight: "1.35",
+                  }}
+                >
                   {topic.label}
                 </span>
               </button>
@@ -188,25 +242,44 @@ export default function CoachingPage() {
 
           {/* Divider */}
           <div className="flex items-center gap-3 mb-5">
-            <div className="flex-1 h-px bg-white/10" />
-            <span className="text-xs text-gray-500 tracking-wider">または自由に書く</span>
-            <div className="flex-1 h-px bg-white/10" />
+            <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.08)" }} />
+            <span style={{ fontSize: "11px", color: "#6b7280", letterSpacing: "0.05em" }}>
+              または自由に書く
+            </span>
+            <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.08)" }} />
           </div>
 
           {/* Free input */}
-          <div className="glass-card p-4 flex flex-col gap-3">
+          <div
+            style={{
+              background: "rgba(255,255,255,0.04)",
+              border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: "12px",
+              padding: "14px",
+            }}
+          >
             <textarea
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="今の気持ちや悩みを自由に書いてください..."
-              rows={4}
-              className="w-full bg-transparent resize-none outline-none text-gray-100 placeholder-gray-500 text-base leading-relaxed"
+              rows={3}
+              style={{
+                width: "100%",
+                background: "transparent",
+                border: "none",
+                outline: "none",
+                resize: "none",
+                color: "#f1f5f9",
+                fontSize: "14px",
+                lineHeight: "1.6",
+                fontFamily: "inherit",
+              }}
             />
-            <div className="flex justify-end">
+            <div className="flex justify-end mt-2">
               <button
                 onClick={() => sendMessage()}
                 disabled={loading || !input.trim()}
-                className="btn-primary px-6 py-2.5 text-sm"
+                className="btn-primary px-5 py-2 text-sm"
               >
                 話し始める →
               </button>
