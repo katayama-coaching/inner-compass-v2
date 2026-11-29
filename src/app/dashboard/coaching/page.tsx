@@ -243,7 +243,7 @@ export default function CoachingPage() {
           {/* Divider */}
           <div className="flex items-center gap-3 mb-5">
             <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.08)" }} />
-            <span style={{ fontSize: "11px", color: "#6b7280", letterSpacing: "0.05em" }}>
+            <span style={{ fontSize: "14px", color: "#c4b5fd", letterSpacing: "0.03em", fontWeight: 600 }}>
               または自由に書く
             </span>
             <div className="flex-1 h-px" style={{ background: "rgba(255,255,255,0.08)" }} />
