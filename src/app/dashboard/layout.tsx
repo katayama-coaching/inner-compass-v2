@@ -99,7 +99,7 @@ export default function DashboardLayout({
       </div>
 
       {/* Main content */}
-      <main className="flex-1 overflow-auto pb-20 md:pb-0">
+      <main className="flex-1 overflow-hidden pb-20 md:pb-0 flex flex-col">
         {children}
       </main>
     </div>

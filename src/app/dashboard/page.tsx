@@ -45,7 +45,7 @@ export default async function DashboardPage() {
   const status = await getUserStatus(user.id);
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
+    <div className="p-6 max-w-3xl mx-auto overflow-y-auto h-full">
       <div className="mb-8">
         <h1 className="text-2xl font-bold">
           こんにちは、{user.firstName ?? "あなた"} さん 👋

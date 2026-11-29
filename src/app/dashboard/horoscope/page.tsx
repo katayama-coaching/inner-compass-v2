@@ -62,7 +62,7 @@ export default function HoroscopePage() {
   const selectedSignData = SIGNS.find((s) => s.key === selectedSign);
 
   return (
-    <div className="p-5 md:p-8 max-w-2xl mx-auto">
+    <div className="p-5 md:p-8 max-w-2xl mx-auto overflow-y-auto h-full">
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl font-bold">星座占い</h1>

@@ -52,7 +52,7 @@ export default function HistoryPage() {
 
   if (selected) {
     return (
-      <div className="p-4 md:p-6 max-w-2xl mx-auto">
+      <div className="p-4 md:p-6 max-w-2xl mx-auto overflow-y-auto h-full">
         <button
           onClick={() => setSelected(null)}
           className="text-gray-400 hover:text-white mb-4 flex items-center gap-2 transition-colors"
@@ -93,7 +93,7 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="p-4 md:p-6 max-w-2xl mx-auto">
+    <div className="p-4 md:p-6 max-w-2xl mx-auto overflow-y-auto h-full">
       <h1 className="text-xl font-bold mb-2">会話履歴</h1>
       <p className="text-gray-400 text-sm mb-6">過去の気づきを振り返りましょう</p>
 

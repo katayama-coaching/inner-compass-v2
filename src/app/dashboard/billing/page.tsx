@@ -19,7 +19,7 @@ export default function BillingPage() {
   };
 
   return (
-    <div className="p-4 md:p-6 max-w-2xl mx-auto">
+    <div className="p-4 md:p-6 max-w-2xl mx-auto overflow-y-auto h-full">
       <h1 className="text-xl font-bold mb-2">プランを選ぶ</h1>
       <p className="text-gray-400 text-sm mb-8">あなたの成長をサポートするプランです</p>
 

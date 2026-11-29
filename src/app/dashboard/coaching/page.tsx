@@ -86,7 +86,7 @@ export default function CoachingPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen max-h-screen p-4 md:p-6">
+    <div className="flex flex-col h-full p-4 md:p-6">
       <div className="flex items-center justify-between mb-5">
         <div>
           <h1 className="text-2xl font-bold">AIコーチング</h1>
@@ -143,7 +143,7 @@ export default function CoachingPage() {
       </div>
 
       {/* Input */}
-      <div className="glass-card p-4 flex gap-3">
+      <div className="glass-card p-4 flex flex-col gap-3">
         <textarea
           value={input}
           onChange={(e) => setInput(e.target.value)}
@@ -154,16 +154,18 @@ export default function CoachingPage() {
             }
           }}
           placeholder="今の気持ちや悩みを書いてください..."
-          className="flex-1 bg-transparent resize-none outline-none text-gray-100 placeholder-gray-500 text-base leading-relaxed"
-          rows={2}
+          className="flex-1 min-h-[160px] bg-transparent resize-none outline-none text-gray-100 placeholder-gray-500 text-base leading-relaxed"
         />
-        <button
-          onClick={sendMessage}
-          disabled={loading || !input.trim()}
-          className="btn-primary px-5 py-2 self-end text-sm"
-        >
-          送信
-        </button>
+        <div className="flex items-center justify-between">
+          <span className="text-xs text-purple-300/40">Shift+Enterで改行</span>
+          <button
+            onClick={sendMessage}
+            disabled={loading || !input.trim()}
+            className="btn-primary px-6 py-2.5 text-sm"
+          >
+            送信
+          </button>
+        </div>
       </div>
     </div>
   );
