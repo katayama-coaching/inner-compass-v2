@@ -150,7 +150,7 @@ export default function LandingPage() {
               ))}
             </ul>
             <Link href="/sign-up">
-              <button className="glass-card w-full py-3 text-sm text-purple-200/80 hover:text-white hover:border-purple-500/50 transition-all font-medium">
+              <button className="w-full py-3 text-sm font-semibold text-white border border-purple-500/60 rounded-xl hover:bg-purple-500/20 hover:border-purple-400 transition-all">
                 無料で始める
               </button>
             </Link>
