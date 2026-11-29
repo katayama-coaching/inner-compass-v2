@@ -6,12 +6,12 @@ import StarBackground from "@/components/StarBackground";
 import Footer from "@/components/Footer";
 
 const TOPIC_CARDS = [
-  { icon: "💼", label: "仕事のモヤモヤを整理したい", iconBg: "#3b82f620", borderColor: "#3b82f640" },
-  { icon: "🎯", label: "目標が立てられない", iconBg: "#ef444420", borderColor: "#ef444440" },
-  { icon: "👥", label: "人間関係で悩んでいる", iconBg: "#22c55e20", borderColor: "#22c55e40" },
-  { icon: "🧭", label: "キャリアの転換期にある", iconBg: "#f9731620", borderColor: "#f9731640" },
-  { icon: "⭐", label: "自分の強みがわからない", iconBg: "#eab30820", borderColor: "#eab30840" },
-  { icon: "⚡", label: "やる気が出ない・燃え尽きた", iconBg: "#a855f720", borderColor: "#a855f740" },
+  { icon: "💼", label: "仕事のモヤモヤを整理したい", color: "#6366f1" },
+  { icon: "🎯", label: "目標が立てられない", color: "#ef4444" },
+  { icon: "👥", label: "人間関係で悩んでいる", color: "#22c55e" },
+  { icon: "🧭", label: "キャリアの転換期にある", color: "#f97316" },
+  { icon: "⭐", label: "自分の強みがわからない", color: "#eab308" },
+  { icon: "⚡", label: "やる気が出ない・燃え尽きた", color: "#a855f7" },
 ];
 
 const FEATURES = [
@@ -25,33 +25,35 @@ export default function LandingPage() {
   const { isSignedIn } = useUser();
 
   return (
-    <div className="gradient-bg min-h-screen relative overflow-hidden">
+    <div style={{ background: "#0b0b12", minHeight: "100vh", position: "relative", overflow: "hidden" }}>
       <StarBackground />
 
       {/* Nav */}
-      <nav className="relative z-10 flex items-center justify-between max-w-5xl mx-auto px-6 py-5">
-        <div className="flex items-center gap-3">
-          <span className="text-2xl">🧭</span>
-          <div>
-            <span className="font-bold text-base tracking-tight text-white">INNER COMPASS</span>
-            <span
-              className="ml-2 text-xs font-semibold px-2 py-0.5 rounded-full"
-              style={{ background: "#7c3aed40", border: "1px solid #7c3aed60", color: "#c4b5fd" }}
-            >
-              AI COACHING
-            </span>
-          </div>
+      <nav style={{ position: "relative", zIndex: 10, display: "flex", alignItems: "center", justifyContent: "space-between", maxWidth: 900, margin: "0 auto", padding: "20px 24px" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+          <span style={{ fontSize: 22 }}>🧭</span>
+          <span style={{ fontWeight: 700, fontSize: 15, color: "#fff", letterSpacing: "0.05em" }}>INNER COMPASS</span>
+          <span style={{
+            fontSize: 10,
+            fontWeight: 600,
+            padding: "2px 8px",
+            borderRadius: 20,
+            background: "rgba(139,92,246,0.25)",
+            border: "1px solid rgba(139,92,246,0.5)",
+            color: "#c4b5fd",
+            letterSpacing: "0.08em",
+          }}>AI COACHING</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           {isSignedIn ? (
             <Link href="/dashboard">
-              <button className="btn-primary px-5 py-2 text-sm">ダッシュボード →</button>
+              <button className="btn-primary" style={{ padding: "8px 20px", fontSize: 13 }}>ダッシュボード</button>
             </Link>
           ) : (
             <>
-              <Link href="/sign-in" className="text-sm text-gray-400 hover:text-white transition-colors">ログイン</Link>
+              <Link href="/sign-in" style={{ fontSize: 13, color: "#6b7280" }}>ログイン</Link>
               <Link href="/sign-up">
-                <button className="btn-primary px-5 py-2 text-sm">無料で始める</button>
+                <button className="btn-primary" style={{ padding: "8px 20px", fontSize: 13 }}>無料で始める</button>
               </Link>
             </>
           )}
@@ -59,25 +61,27 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 pt-12 pb-16 text-center">
+      <div style={{ position: "relative", zIndex: 10, maxWidth: 900, margin: "0 auto", padding: "40px 24px 48px", textAlign: "center" }}>
+
         {/* Badge */}
-        <div
-          className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm mb-8"
-          style={{ background: "#7c3aed15", border: "1px solid #7c3aed40", color: "#c4b5fd" }}
-        >
-          <span
-            className="w-2 h-2 rounded-full"
-            style={{ background: "#a855f7", boxShadow: "0 0 6px #a855f7" }}
-          />
+        <div style={{
+          display: "inline-flex", alignItems: "center", gap: 8,
+          background: "rgba(139,92,246,0.12)",
+          border: "1px solid rgba(139,92,246,0.35)",
+          borderRadius: 999, padding: "6px 16px",
+          fontSize: 12, color: "#c4b5fd",
+          marginBottom: 28, letterSpacing: "0.06em",
+        }}>
+          <span style={{ width: 7, height: 7, borderRadius: "50%", background: "#a855f7", boxShadow: "0 0 8px #a855f7", display: "block" }} />
           AI COACHING SESSION
         </div>
 
-        {/* Main headline */}
-        <h1 className="text-5xl md:text-6xl font-bold mb-5 leading-tight text-white">
+        {/* Headline */}
+        <h1 style={{ fontSize: "clamp(36px, 6vw, 58px)", fontWeight: 800, lineHeight: 1.2, color: "#fff", marginBottom: 16 }}>
           あなたの内側に、<br />答えはある。
         </h1>
 
-        <p className="text-gray-400 text-lg max-w-lg mx-auto mb-10 leading-relaxed">
+        <p style={{ color: "#6b7280", fontSize: 15, lineHeight: 1.75, marginBottom: 32, maxWidth: 440, margin: "0 auto 32px" }}>
           思考を整理し、本当にやりたいことを見つけよう。<br />
           コーチングが初めての方も、壁打ちにも。
         </p>
@@ -85,70 +89,69 @@ export default function LandingPage() {
         {/* CTA */}
         {isSignedIn ? (
           <Link href="/dashboard">
-            <button className="btn-primary text-base px-10 py-4">
-              ダッシュボードへ →
-            </button>
+            <button className="btn-primary" style={{ fontSize: 15, padding: "14px 40px" }}>ダッシュボードへ →</button>
           </Link>
         ) : (
-          <div className="flex flex-col sm:flex-row gap-3 justify-center mb-3">
+          <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
             <Link href="/sign-up">
-              <button className="btn-primary text-base px-10 py-4">
-                まずは無料で試す →
-              </button>
+              <button className="btn-primary" style={{ fontSize: 15, padding: "14px 36px" }}>まずは無料で試す →</button>
             </Link>
             <Link href="/sign-in">
-              <button
-                className="px-10 py-4 text-gray-300 hover:text-white transition-colors text-base rounded-xl"
-                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.15)" }}
-              >
-                ログイン
-              </button>
+              <button style={{
+                fontSize: 15, padding: "14px 36px", borderRadius: 12,
+                background: "rgba(255,255,255,0.05)",
+                border: "1px solid rgba(255,255,255,0.12)",
+                color: "#9ca3af", cursor: "pointer",
+              }}>ログイン</button>
             </Link>
           </div>
         )}
-        <p className="text-gray-600 text-sm">登録不要・1ヶ月間無料でお試し</p>
+        <p style={{ color: "#374151", fontSize: 12, marginTop: 10 }}>登録不要・1ヶ月間無料でお試し</p>
 
-        {/* 3 Metrics */}
-        <div className="grid grid-cols-3 gap-4 max-w-xl mx-auto mt-10">
+        {/* 3 Metrics — always in a row */}
+        <div style={{ display: "flex", gap: 10, maxWidth: 480, margin: "32px auto 0" }}>
           {[
-            { label: "1ヶ月間無料", sub: "登録不要" },
-            { label: "¥1,980", sub: "月額" },
-            { label: "24時間対応", sub: "スマホで" },
+            { top: "登録不要", bottom: "1ヶ月間無料" },
+            { top: "月額", bottom: "¥1,980" },
+            { top: "スマホで", bottom: "24時間対応" },
           ].map((m) => (
-            <div
-              key={m.label}
-              className="rounded-2xl px-4 py-5 text-center"
-              style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)" }}
-            >
-              <p className="text-xs text-gray-500 mb-1">{m.sub}</p>
-              <p className="font-bold text-white text-xl">{m.label}</p>
+            <div key={m.bottom} style={{
+              flex: 1,
+              background: "rgba(255,255,255,0.03)",
+              border: "1px solid rgba(255,255,255,0.08)",
+              borderRadius: 14,
+              padding: "14px 8px",
+              textAlign: "center",
+            }}>
+              <p style={{ color: "#4b5563", fontSize: 11, marginBottom: 4 }}>{m.top}</p>
+              <p style={{ color: "#e2e8f0", fontWeight: 700, fontSize: 14 }}>{m.bottom}</p>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Topic Cards */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 pb-16">
-        <p className="text-center text-sm text-gray-500 mb-6 tracking-wider uppercase">
+      {/* Topic Cards — 2-column grid */}
+      <div style={{ position: "relative", zIndex: 10, maxWidth: 900, margin: "0 auto", padding: "0 24px 48px" }}>
+        <p style={{ textAlign: "center", fontSize: 11, color: "#4b5563", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 16 }}>
           こんな悩みに寄り添います
         </p>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
           {TOPIC_CARDS.map((card) => (
-            <div
-              key={card.label}
-              className="rounded-2xl p-4 flex items-center gap-3 transition-all hover:-translate-y-0.5"
-              style={{
-                background: "rgba(255,255,255,0.03)",
-                border: `1px solid ${card.borderColor}`,
-              }}
-            >
-              <div
-                className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 text-lg"
-                style={{ background: card.iconBg }}
-              >
-                {card.icon}
-              </div>
-              <span className="text-sm font-medium leading-tight" style={{ color: "#e2e8f0" }}>
+            <div key={card.label} style={{
+              display: "flex", alignItems: "center", gap: 12,
+              background: "rgba(255,255,255,0.025)",
+              border: `1px solid ${card.color}30`,
+              borderLeft: `3px solid ${card.color}80`,
+              borderRadius: 12,
+              padding: "12px 14px",
+            }}>
+              <span style={{
+                width: 34, height: 34, borderRadius: 9,
+                background: `${card.color}20`,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                fontSize: 16, flexShrink: 0,
+              }}>{card.icon}</span>
+              <span style={{ color: "#cbd5e1", fontSize: 13, lineHeight: 1.4, fontWeight: 500 }}>
                 {card.label}
               </span>
             </div>
@@ -157,101 +160,102 @@ export default function LandingPage() {
       </div>
 
       {/* Features checklist */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 pb-16">
-        <div
-          className="rounded-3xl p-8 max-w-lg mx-auto"
-          style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)" }}
-        >
-          <p className="text-sm text-gray-500 mb-5 text-center tracking-wider uppercase">
+      <div style={{ position: "relative", zIndex: 10, maxWidth: 900, margin: "0 auto", padding: "0 24px 48px" }}>
+        <div style={{
+          background: "rgba(139,92,246,0.06)",
+          border: "1px solid rgba(139,92,246,0.2)",
+          borderRadius: 20,
+          padding: "28px 32px",
+          maxWidth: 480,
+          margin: "0 auto",
+        }}>
+          <p style={{ fontSize: 11, color: "#6b7280", letterSpacing: "0.1em", textTransform: "uppercase", textAlign: "center", marginBottom: 20 }}>
             ご購読に含まれる機能
           </p>
-          <ul className="space-y-3">
+          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {FEATURES.map((f) => (
-              <li key={f} className="flex items-center gap-3">
-                <span
-                  className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs"
-                  style={{ background: "#7c3aed30", color: "#c4b5fd" }}
-                >
-                  ✓
-                </span>
-                <span className="text-sm" style={{ color: "#cbd5e1" }}>{f}</span>
-              </li>
+              <div key={f} style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <span style={{
+                  width: 20, height: 20, borderRadius: "50%",
+                  background: "rgba(139,92,246,0.25)",
+                  color: "#c4b5fd",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: 11, flexShrink: 0, fontWeight: 700,
+                }}>✓</span>
+                <span style={{ color: "#94a3b8", fontSize: 13 }}>{f}</span>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 
-      {/* Pricing CTA */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 pb-24">
-        <div className="text-center mb-10">
-          <h2 className="text-3xl font-bold text-white mb-3">シンプルな料金プラン</h2>
-          <p className="text-gray-500">まずは登録不要で1ヶ月間無料でお試しいただけます</p>
-        </div>
-        <div className="grid md:grid-cols-2 gap-5 max-w-2xl mx-auto">
+      {/* Pricing */}
+      <div style={{ position: "relative", zIndex: 10, maxWidth: 900, margin: "0 auto", padding: "0 24px 80px" }}>
+        <h2 style={{ textAlign: "center", fontSize: 26, fontWeight: 700, color: "#fff", marginBottom: 8 }}>シンプルな料金プラン</h2>
+        <p style={{ textAlign: "center", color: "#4b5563", fontSize: 14, marginBottom: 28 }}>まずは登録不要で1ヶ月間無料でお試しいただけます</p>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, maxWidth: 580, margin: "0 auto" }}>
           {/* Free */}
-          <div
-            className="rounded-2xl p-7"
-            style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.1)" }}
-          >
-            <p className="text-xs text-gray-500 font-medium mb-2 uppercase tracking-wider">無料トライアル</p>
-            <div className="mb-1">
-              <span className="text-5xl font-bold text-white">¥0</span>
-            </div>
-            <p className="text-gray-500 text-sm mb-6">1ヶ月間 / 1日5回まで</p>
-            <ul className="space-y-2 text-sm mb-7">
-              {["AIコーチング", "星座占い（1日2回）", "会話履歴保存"].map((f) => (
-                <li key={f} className="flex items-center gap-2.5" style={{ color: "#94a3b8" }}>
-                  <span style={{ color: "#7c3aed" }}>✓</span>{f}
-                </li>
-              ))}
-            </ul>
+          <div style={{
+            background: "rgba(255,255,255,0.025)",
+            border: "1px solid rgba(255,255,255,0.08)",
+            borderRadius: 18, padding: "28px 24px",
+          }}>
+            <p style={{ color: "#4b5563", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>無料トライアル</p>
+            <p style={{ color: "#fff", fontSize: 36, fontWeight: 800, marginBottom: 2 }}>¥0</p>
+            <p style={{ color: "#4b5563", fontSize: 12, marginBottom: 20 }}>1ヶ月間 / 1日5回まで</p>
+            {["AIコーチング", "星座占い（1日2回）", "会話履歴保存"].map((f) => (
+              <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                <span style={{ color: "#7c3aed", fontSize: 13 }}>✓</span>
+                <span style={{ color: "#6b7280", fontSize: 13 }}>{f}</span>
+              </div>
+            ))}
             <Link href="/sign-up">
-              <button
-                className="w-full py-3 text-sm font-semibold text-white rounded-xl transition-all hover:bg-white/10"
-                style={{ border: "1px solid rgba(124,58,237,0.5)" }}
-              >
-                無料で始める
-              </button>
+              <button style={{
+                width: "100%", marginTop: 20, padding: "10px 0",
+                fontSize: 13, fontWeight: 600, color: "#e2e8f0",
+                background: "transparent",
+                border: "1px solid rgba(139,92,246,0.4)",
+                borderRadius: 10, cursor: "pointer",
+              }}>無料で始める</button>
             </Link>
           </div>
 
           {/* Paid */}
-          <div
-            className="rounded-2xl p-7 relative overflow-hidden"
-            style={{ background: "rgba(124,58,237,0.1)", border: "1px solid rgba(124,58,237,0.4)" }}
-          >
-            <div
-              className="absolute top-0 left-0 right-0 h-0.5"
-              style={{ background: "linear-gradient(to right, #7c3aed, #3b82f6)" }}
-            />
-            <span
-              className="inline-block text-xs px-3 py-1 rounded-full font-medium mb-3"
-              style={{ background: "linear-gradient(to right, #7c3aed, #3b82f6)", color: "#fff" }}
-            >
-              おすすめ
-            </span>
-            <p className="text-xs text-purple-300 font-medium mb-2 uppercase tracking-wider">有料プラン</p>
-            <div className="mb-1">
-              <span className="text-5xl font-bold text-white">¥1,980</span>
-              <span className="text-gray-500 text-sm ml-1">/月</span>
-            </div>
-            <p className="text-gray-500 text-sm mb-6">1日20回まで</p>
-            <ul className="space-y-2 text-sm mb-7">
-              {["AIコーチング（1日20回）", "星座占い（1日10回）", "優先サポート"].map((f) => (
-                <li key={f} className="flex items-center gap-2.5" style={{ color: "#c4b5fd" }}>
-                  <span style={{ color: "#a855f7" }}>✓</span>{f}
-                </li>
-              ))}
-            </ul>
+          <div style={{
+            background: "rgba(139,92,246,0.1)",
+            border: "1px solid rgba(139,92,246,0.4)",
+            borderRadius: 18, padding: "28px 24px",
+            position: "relative", overflow: "hidden",
+          }}>
+            <div style={{
+              position: "absolute", top: 0, left: 0, right: 0, height: 2,
+              background: "linear-gradient(to right, #7c3aed, #3b82f6)",
+            }} />
+            <span style={{
+              display: "inline-block", fontSize: 10, fontWeight: 700,
+              padding: "2px 10px", borderRadius: 20, marginBottom: 8,
+              background: "linear-gradient(to right, #7c3aed, #3b82f6)", color: "#fff",
+            }}>おすすめ</span>
+            <p style={{ color: "#c4b5fd", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 8 }}>有料プラン</p>
+            <p style={{ color: "#fff", fontSize: 36, fontWeight: 800, marginBottom: 2 }}>¥1,980</p>
+            <p style={{ color: "#4b5563", fontSize: 12, marginBottom: 20 }}>月額 / 1日20回まで</p>
+            {["AIコーチング（1日20回）", "星座占い（1日10回）", "優先サポート"].map((f) => (
+              <div key={f} style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                <span style={{ color: "#a855f7", fontSize: 13 }}>✓</span>
+                <span style={{ color: "#94a3b8", fontSize: 13 }}>{f}</span>
+              </div>
+            ))}
             <Link href="/sign-up">
-              <button className="btn-primary w-full py-3 text-sm">今すぐ始める</button>
+              <button className="btn-primary" style={{ width: "100%", marginTop: 20, padding: "10px 0", fontSize: 13 }}>
+                今すぐ始める
+              </button>
             </Link>
           </div>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="relative z-10">
+      <div style={{ position: "relative", zIndex: 10 }}>
         <Footer />
       </div>
     </div>
