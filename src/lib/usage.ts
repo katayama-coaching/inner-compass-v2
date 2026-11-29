@@ -1,11 +1,16 @@
 import { supabaseAdmin } from "./supabase";
 
+export type UsageType = "coaching" | "horoscope";
+
 export const LIMITS = {
-  trial: 5,
-  active: 20,
+  trial:  { coaching: 5, horoscope: 2 },
+  active: { coaching: 20, horoscope: 20 },
 } as const;
 
-export async function checkAndIncrementUsage(userId: string): Promise<{
+export async function checkAndIncrementUsage(
+  userId: string,
+  type: UsageType
+): Promise<{
   allowed: boolean;
   remaining: number;
   plan: "trial" | "active";
@@ -34,13 +39,14 @@ export async function checkAndIncrementUsage(userId: string): Promise<{
     return { allowed: false, remaining: 0, plan: "trial" };
   }
 
-  const limit = LIMITS[plan];
+  const limit = LIMITS[plan][type];
 
   const { data: usage } = await supabaseAdmin
     .from("daily_usage")
     .select("count")
     .eq("user_id", userId)
     .eq("date", today)
+    .eq("type", type)
     .single();
 
   const currentCount = usage?.count ?? 0;
@@ -50,14 +56,17 @@ export async function checkAndIncrementUsage(userId: string): Promise<{
   }
 
   await supabaseAdmin.from("daily_usage").upsert(
-    { user_id: userId, date: today, count: currentCount + 1 },
-    { onConflict: "user_id,date" }
+    { user_id: userId, date: today, type, count: currentCount + 1 },
+    { onConflict: "user_id,date,type" }
   );
 
   return { allowed: true, remaining: limit - currentCount - 1, plan };
 }
 
-export async function getDailyUsage(userId: string): Promise<{
+export async function getDailyUsage(
+  userId: string,
+  type: UsageType
+): Promise<{
   count: number;
   limit: number;
   plan: "trial" | "active";
@@ -71,13 +80,14 @@ export async function getDailyUsage(userId: string): Promise<{
     .single();
 
   const plan = user?.subscription_status === "active" ? "active" : "trial";
-  const limit = LIMITS[plan];
+  const limit = LIMITS[plan][type];
 
   const { data: usage } = await supabaseAdmin
     .from("daily_usage")
     .select("count")
     .eq("user_id", userId)
     .eq("date", today)
+    .eq("type", type)
     .single();
 
   return { count: usage?.count ?? 0, limit, plan };

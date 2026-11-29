@@ -23,18 +23,26 @@ async function ensureUser(userId: string, email: string) {
 async function getUserStatus(userId: string) {
   const today = new Date().toISOString().split("T")[0];
 
-  const [userRes, usageRes] = await Promise.all([
+  const [userRes, coachingRes, horoscopeRes] = await Promise.all([
     supabaseAdmin.from("users").select("subscription_status, trial_ends_at").eq("id", userId).single(),
-    supabaseAdmin.from("daily_usage").select("count").eq("user_id", userId).eq("date", today).single(),
+    supabaseAdmin.from("daily_usage").select("count").eq("user_id", userId).eq("date", today).eq("type", "coaching").single(),
+    supabaseAdmin.from("daily_usage").select("count").eq("user_id", userId).eq("date", today).eq("type", "horoscope").single(),
   ]);
 
   const plan = userRes.data?.subscription_status ?? "trial";
-  const limit = plan === "active" ? 20 : 5;
-  const count = usageRes.data?.count ?? 0;
+  const coachingLimit = plan === "active" ? 20 : 5;
+  const horoscopeLimit = plan === "active" ? 20 : 2;
+  const coachingCount = coachingRes.data?.count ?? 0;
+  const horoscopeCount = horoscopeRes.data?.count ?? 0;
   const trialEndsAt = userRes.data?.trial_ends_at;
   const isTrialExpired = plan === "trial" && trialEndsAt && new Date(trialEndsAt) < new Date();
 
-  return { plan, limit, count, remaining: Math.max(0, limit - count), isTrialExpired };
+  return {
+    plan,
+    coachingLimit, coachingCount, coachingRemaining: Math.max(0, coachingLimit - coachingCount),
+    horoscopeLimit, horoscopeCount, horoscopeRemaining: Math.max(0, horoscopeLimit - horoscopeCount),
+    isTrialExpired,
+  };
 }
 
 export default async function DashboardPage() {
@@ -72,19 +80,40 @@ export default async function DashboardPage() {
             </Link>
           </div>
         ) : (
-          <>
-            <div className="flex items-end gap-2 mb-3">
-              <span className="text-4xl font-bold text-purple-300">{status.count}</span>
-              <span className="text-gray-300 mb-1 text-lg">/ {status.limit} 回</span>
+          <div className="space-y-4">
+            {/* Coaching usage */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-sm text-gray-300">💬 コーチング</span>
+                <span className="text-sm text-purple-300 font-medium">
+                  {status.coachingCount} / {status.coachingLimit} 回
+                </span>
+              </div>
+              <div className="w-full bg-white/10 rounded-full h-2">
+                <div
+                  className="bg-gradient-to-r from-purple-500 to-blue-400 h-2 rounded-full transition-all"
+                  style={{ width: `${Math.min((status.coachingCount / status.coachingLimit) * 100, 100)}%` }}
+                />
+              </div>
+              <p className="text-xs text-gray-400 mt-1">残り {status.coachingRemaining} 回</p>
             </div>
-            <div className="w-full bg-white/10 rounded-full h-2.5">
-              <div
-                className="bg-gradient-to-r from-purple-500 to-blue-400 h-2.5 rounded-full transition-all"
-                style={{ width: `${Math.min((status.count / status.limit) * 100, 100)}%` }}
-              />
+            {/* Horoscope usage */}
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-sm text-gray-300">⭐ 星座占い</span>
+                <span className="text-sm text-purple-300 font-medium">
+                  {status.horoscopeCount} / {status.horoscopeLimit} 回
+                </span>
+              </div>
+              <div className="w-full bg-white/10 rounded-full h-2">
+                <div
+                  className="bg-gradient-to-r from-yellow-500 to-orange-400 h-2 rounded-full transition-all"
+                  style={{ width: `${Math.min((status.horoscopeCount / status.horoscopeLimit) * 100, 100)}%` }}
+                />
+              </div>
+              <p className="text-xs text-gray-400 mt-1">残り {status.horoscopeRemaining} 回</p>
             </div>
-            <p className="text-base text-gray-300 mt-3">残り {status.remaining} 回</p>
-          </>
+          </div>
         )}
       </div>
 

@@ -49,7 +49,7 @@ export async function POST(req: NextRequest) {
 
   const { messages, conversationId } = await req.json();
 
-  const { allowed, remaining, plan } = await checkAndIncrementUsage(userId);
+  const { allowed, remaining, plan } = await checkAndIncrementUsage(userId, "coaching");
   if (!allowed) {
     return NextResponse.json(
       {
